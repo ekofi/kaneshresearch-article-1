@@ -1,0 +1,28 @@
+# Second vantage point: runs the same website check from GitHub's servers.
+# Start it by hand: Actions → "Website check" → Run workflow.
+name: Website check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check every website
+        run: python3 collect.py check --vantage actions
+      - name: Save results to the repository
+        run: |
+          git config user.name "kanesh-bot"
+          git config user.email "contact@kaneshresearch.com"
+          git add data/checks
+          git commit -m "Website check from GitHub Actions ($(date -u +%Y-%m-%d))"
+          git push
