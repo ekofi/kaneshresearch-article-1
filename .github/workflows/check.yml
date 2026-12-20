@@ -1,9 +1,12 @@
-# Second vantage point: runs the same website check from GitHub's servers.
-# Start it by hand: GitHub → Actions → "Website check" → Run workflow.
+# Runs the website check from GitHub's servers.
+# Manual: Actions → "Website check" → Run workflow.
+# Automatic: once on 28 December at 09:00 UTC (second measurement).
 name: Website check
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 9 28 12 *"
 
 permissions:
   contents: write
@@ -25,4 +28,5 @@ jobs:
           git config user.email "contact@kaneshresearch.com"
           git add data/checks
           git commit -m "Website check from GitHub Actions ($(date -u +%Y-%m-%d))"
+          git pull --rebase
           git push
